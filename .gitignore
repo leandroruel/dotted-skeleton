@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-examples
+coverage
+*.local
+*.tgz
+.DS_Store
+examples/dist
+.vite

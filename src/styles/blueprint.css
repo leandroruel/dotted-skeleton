@@ -1,0 +1,88 @@
+/**
+ * blueprint-skeleton base styles.
+ *
+ * The component works without this file, but importing it provides the CSS
+ * animations, reduced-motion handling and a few defensive box defaults.
+ */
+
+.blueprint-skeleton {
+  --bp-color: currentColor;
+  --bp-muted-color: currentColor;
+  --bp-accent-color: currentColor;
+  --bp-opacity: 0.78;
+  --bp-z-index: 1;
+  box-sizing: border-box;
+}
+
+.blueprint-skeleton__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: var(--bp-z-index, 1);
+  pointer-events: none;
+  contain: layout paint;
+}
+
+.blueprint-skeleton__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: var(--bp-color, currentColor);
+  overflow: visible;
+}
+
+.blueprint-skeleton__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.bp-anim-fade {
+  animation-name: bp-fade-in;
+  animation-fill-mode: both;
+  animation-timing-function: ease-out;
+}
+
+.bp-anim-dot {
+  animation-name: bp-dot-in;
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes bp-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bp-dot-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blueprint-skeleton .bp-anim-fade,
+  .blueprint-skeleton .bp-anim-dot {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

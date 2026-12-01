@@ -1,0 +1,75 @@
+{
+  "name": "blueprint-skeleton",
+  "version": "0.1.0",
+  "description": "DOM-driven dotted blueprint skeletons for React",
+  "type": "module",
+  "license": "MIT",
+  "author": "Leandro Ruel",
+  "homepage": "https://github.com/leandroruel/dotted-skeleton#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/leandroruel/dotted-skeleton.git"
+  },
+  "bugs": {
+    "url": "https://github.com/leandroruel/dotted-skeleton/issues"
+  },
+  "packageManager": "pnpm@12.14.0",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "react",
+    "skeleton",
+    "loading",
+    "blueprint",
+    "dots",
+    "placeholder",
+    "typescript"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/blueprint.css",
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/react": "^16.1.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^25.0.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "vitest": "^3.2.7"
+  },
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json && node scripts/copy-css.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dev": "vite --config examples/vite.config.ts",
+    "build:examples": "vite build --config examples/vite.config.ts",
+    "prepublishOnly": "pnpm run typecheck && pnpm run test && pnpm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
