@@ -13,7 +13,6 @@
   "bugs": {
     "url": "https://github.com/leandroruel/dotted-skeleton/issues"
   },
-  "packageManager": "pnpm@12.14.0",
   "sideEffects": [
     "**/*.css"
   ],
